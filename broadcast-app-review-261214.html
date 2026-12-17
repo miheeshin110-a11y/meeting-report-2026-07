@@ -371,6 +371,28 @@ h2 .hl { font-style: normal; color: var(--blue-ink); }
 .grid .ctl-b { font: 600 14px var(--font); border: 1px solid #cfd2d8; background: var(--paper); border-radius: 10px; height: 36px; padding: 0 14px; cursor: pointer; color: var(--ink); }
 @media (max-width: 600px) { .ctl .hide-sm { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ctl .prog i { transition: none; } }
+/* Single appended SCM slide; existing slides retain their layout. */
+.scm-review { padding-top:48px;gap:20px; }
+.scm-review h2 {font-size:40px;}
+.scm-summary {display:flex;align-items:center;gap:24px;background:var(--blue-tint);border-radius:12px;padding:16px 26px;}
+.scm-summary>strong {font-size:62px;color:var(--blue-ink);line-height:1;letter-spacing:-.04em;}
+.scm-summary>strong span {font-size:25px;margin-left:8px;}
+.scm-summary b {font-size:23px;}.scm-summary p {font-size:17px;color:var(--muted);margin-top:6px;}
+.scm-summary aside {margin-left:auto;text-align:right;font-size:16px;line-height:1.55;color:var(--muted);}.scm-summary aside b{font-size:17px;color:var(--ink);}
+.scm-body{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;}
+.scm-body h3{font-size:24px;margin-bottom:14px;}
+.scm-alert-table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:18px;}
+.scm-alert-table th{text-align:left;color:var(--muted);font-size:15px;padding:10px 8px;border-bottom:1px solid var(--ink);}
+.scm-alert-table td{padding:18px 8px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.scm-alert-table th:first-child{width:29%;}.scm-alert-table th:nth-child(2){width:15%;}
+.scm-alert-table td:nth-child(2){white-space:nowrap;color:var(--blue-ink);}.scm-alert-table strong{font-size:31px;font-variant-numeric:tabular-nums;}
+.scm-alert-table small{display:block;font-size:14px;line-height:1.5;color:var(--muted);margin-top:5px;}
+.scm-issues>div{border-top:1px solid var(--line);padding:14px 0 12px;}.scm-issues>div>b{display:flex;align-items:center;gap:11px;font-size:21px;}.scm-issues i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;}
+.scm-issues p{font-size:17px;line-height:1.5;margin:7px 0 0 37px;color:var(--muted);}.scm-issues em{font-style:normal;color:var(--blue-ink);font-weight:700;}
+.scm-progress{display:flex;align-items:center;gap:18px;background:var(--well);border-radius:9px;padding:14px 20px;font-size:17px;}.scm-progress b{color:var(--blue-ink);white-space:nowrap;}
+.scm-source{font-size:13px;line-height:1.5;color:var(--muted);}.scm-source a{color:var(--muted);text-underline-offset:3px;}
+
+
 </style>
 <style>
 /* ── 2차 리뷰 추가 스타일 ── */
@@ -1185,14 +1207,31 @@ h2 .hl { font-style: normal; color: var(--blue-ink); }
   </div>
 </section>
 
-
-
+<section class="slide scm-review" data-title="미디어 SCM 진행사항" data-footer="미디어 SCM 진행사항 · 슬랙 자동 경고 집계 (12.1 – 12.17)" data-note="미디어 SCM 진행사항입니다. 12월 1일부터 17일 조회 시점까지, 방송지원 앱 알림과 구분하여 미디어 SCM 자동 경고만 집계했습니다. 방송등록 누락 13회, 정묵님 캘린더 대조 13회, 재고 준비 확인 13회, 방송결과 미입력 4회로 총 43회입니다. 초기 수동 안내 4회와 방송 변경·계산서 업로드 같은 일반 통지는 제외했습니다. 43은 발송 횟수이며 고유 문제 방송 수가 아닙니다. 등록 누락 자동 알림의 누적 대상은 31건이고, 이 안에서 주문 목표·이익 목표·방송비가 각각 31건, 메인·서브 수수료가 각각 28건 빠져 있었습니다. 캘린더 대조는 12월 17일 기준 등록 대조 10건과 표기 확인 3건이며, 미등록 확정으로 해석하면 안 됩니다. 재고 준비는 마지막 확인된 12월 15일 알림에 12건이 있었고 현재 잔여 건수는 별도 확인이 필요합니다. 12월 16일에는 기존 방송계획시트 사용을 중단하고 SCM을 기준으로 맞추기로 했고, 물류 엑셀에는 기간 필터와 최종 수정 이력을 추가했습니다. 다음 과제는 입력 마감 준수, 일정 불일치 확인, 실제 재고 부족과 상태 미처리를 구분하는 것입니다. 슬랙 발송 이력만으로 현재 해결률은 판단하지 않았습니다.">
+ <div class="head"><span class="eyebrow">미디어 SCM · 운영 현황 추가 보고</span><h2>자동 경고 운영 중, 입력·완료 처리 정착이 다음 과제</h2></div>
+ <div class="scm-summary"><strong>43<span>회</span></strong><div><b>미디어 SCM 자동 경고 · 4종</b><p>12.1 – 12.17 조회 시점 · 초기 수동 안내 4회 제외</p></div><aside>발송 횟수 기준<br><b>문제 방송 수·현재 미해결 수와 다름</b></aside></div>
+ <div class="scm-body">
+  <div><h3>어떤 경고가 얼마나 나갔나</h3><table class="scm-alert-table"><thead><tr><th>알림 유형</th><th>발송</th><th>슬랙에서 확인한 내용</th></tr></thead><tbody>
+   <tr><td><b>방송등록 누락</b><small>D-3 · 09:30</small></td><td><strong>13</strong>회</td><td>필수 항목 누락 <b>누적 대상 31건</b><small>목표·비용·수수료 입력 확인 요청</small></td></tr>
+   <tr><td><b>캘린더 ↔ SCM 대조</b><small>향후 두 달 · 11:00</small></td><td><strong>13</strong>회</td><td>12/17 알림 <b>확인 대상 13건</b><small>등록 대조 10 · 일정 표기 3 / 미등록 확정 아님</small></td></tr>
+   <tr><td><b>재고 준비 확인</b><small>방송 15일 이내 · 10:00</small></td><td><strong>13</strong>회</td><td>최근 12/15 알림 <b>12건 안내</b><small>현재 잔여 수·실제 부족 여부는 별도 확인</small></td></tr>
+   <tr><td><b>방송결과 미입력</b><small>방송 후 · 10:00</small></td><td><strong>4</strong>회</td><td>실제 주문수량 미입력 <b>4건 안내</b><small>같은 방송은 최초 1회만 요청</small></td></tr>
+  </tbody></table></div>
+  <div class="scm-issues"><h3>반복되는 문제와 다음 조치</h3>
+   <div><b><i>1</i>방송 전 입력 마감 정착</b><p>누락 알림 대상 31건에서 목표·방송비가 각 31건,<br>메인·서브 수수료가 각 28건 누락<br><em>→ D-3까지 입력 / 발생하지 않는 비용은 0 입력</em></p></div>
+   <div><b><i>2</i>일정·수량 기준 일원화</b><p>기존 계획시트와 SCM의 일정·수량 차이 문의<br><em>→ 12/16 기존 계획시트 중단·SCM 기준 확인 합의</em></p></div>
+   <div><b><i>3</i>재고 부족과 상태 미처리 구분</b><p>완료 미처리만으로 실제 재고 부족을 판단할 수 없음<br><em>→ 부족은 사유·조치일 등록 / 준비된 건은 완료 처리</em></p></div>
+  </div>
+ </div>
+ <div class="scm-progress"><b>최근 반영</b><span>물류 엑셀 기본 오늘 이후 조회 · 과거 기간 선택 · 최종 수정일시·수정자·변경 항목 표시</span></div>
+ <p class="scm-source">근거: #ops-미커-모니터링 · #ops-미커-방송수량 전체 기간 조회. 일반 통지·방송지원 앱 알림 제외. 반복 알림 포함, 해결률 미산출.<br><a href="https://days-onhq.slack.com/archives/C0ATB642BFV/p1797467418424579" target="_blank" rel="noreferrer">등록 누락</a> · <a href="https://days-onhq.slack.com/archives/C0ATB642BFV/p1797472833335059" target="_blank" rel="noreferrer">캘린더 대조</a> · <a href="https://days-onhq.slack.com/archives/C0AQL71EMHT/p1797296420849199" target="_blank" rel="noreferrer">재고 준비</a> · <a href="https://days-onhq.slack.com/archives/C0AQL71EMHT/p1797384401862809" target="_blank" rel="noreferrer">기준 일원화</a> · <a href="https://days-onhq.slack.com/archives/C0AQL71EMHT/p1797395716249789" target="_blank" rel="noreferrer">수정 이력 반영</a></p>
+</section>
 </div></div>
 
 <div class="notes" id="notes" hidden></div>
 <nav class="ctl" aria-label="슬라이드 이동">
   <button type="button" id="prev" aria-label="이전 슬라이드">← 이전</button>
-  <span class="count" id="count">1 / 8</span>
+  <span class="count" id="count">1 / 9</span>
   <button type="button" id="next" aria-label="다음 슬라이드">다음 →</button>
   <div class="prog" aria-hidden="true"><i id="bar"></i></div>
   <button type="button" id="noteBtn" class="hide-sm" aria-pressed="false">발표 메모 (N)</button>
@@ -1235,7 +1274,7 @@ h2 .hl { font-style: normal; color: var(--blue-ink); }
   var N = slides.length, cur = 0;
   slides.forEach(function (s, i) {
     var f = document.createElement("div"); f.className = "foot";
-    f.innerHTML = "<img class=\"f-logo\" src=\"" + FLOGO + "\" alt=\"DAYS ON\"><span>방송지원 앱 운영 리뷰 · 정식 운영 2주 (12.1 – 12.13)" + (s.querySelector(".sc.steps") ? " · 폰 화면: 운영 데이터 복사본에서 시연" : "") + "</span><span>" + (i + 1) + " / " + N + "</span>";
+    f.innerHTML = "<img class=\"f-logo\" src=\"" + FLOGO + "\" alt=\"DAYS ON\"><span>" + (s.getAttribute("data-footer") || "방송지원 앱 운영 리뷰 · 정식 운영 2주 (12.1 – 12.13)") + "" + (s.querySelector(".sc.steps") ? " · 폰 화면: 운영 데이터 복사본에서 시연" : "") + "</span><span>" + (i + 1) + " / " + N + "</span>";
     if (!/\bcover\d?\b/.test(s.className)) s.appendChild(f);
   });
   var stage = document.getElementById("stage"), vp = document.getElementById("vp");
@@ -1288,7 +1327,8 @@ h2 .hl { font-style: normal; color: var(--blue-ink); }
   var TOC = [
     ["시작", [[1, "표지"], [2, "추진 경과"]]],
     ["알림 · 준수 현황", [[3, "슬랙 알림 체계"], [4, "알림 채널 구성"], [5, "준수 현황"]]],
-    ["사후 미팅 · 결정", [[6, "기록 활용 방안"], [7, "주간 보고서 예시"], [8, "결정 요청 사항"]]]
+    ["사후 미팅 · 결정", [[6, "기록 활용 방안"], [7, "주간 보고서 예시"], [8, "결정 요청 사항"]]],
+    ["미디어 SCM", [[9, "미디어 SCM 진행사항"]]]
   ];
   var toc = document.getElementById("toc"), tocList = document.getElementById("tocList"), tocBtn = document.getElementById("tocBtn");
   tocList.innerHTML = TOC.map(function (g) { return '<li class="sec">' + g[0] + "</li>" + g[1].map(function (it) { return '<li><button type="button" data-goto="' + it[0] + '"><span>' + it[0] + "</span>" + it[1] + "</button></li>"; }).join(""); }).join("");
