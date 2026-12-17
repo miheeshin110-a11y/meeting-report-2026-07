@@ -393,6 +393,14 @@ h2 .hl { font-style: normal; color: var(--blue-ink); }
 .scm-source{font-size:13px;line-height:1.5;color:var(--muted);}.scm-source a{color:var(--muted);text-underline-offset:3px;}
 
 
+
+/* Distinct app identity for the appended media SCM section only. */
+.scm-review {--blue:#197f92;--blue-ink:#126b7b;--blue-tint:#e7f3f5;border-top:10px solid #197f92;background:linear-gradient(180deg,#f3fafb 0%,#ffffff 32%);}
+.scm-review .eyebrow {display:flex;align-items:center;gap:14px;color:#126b7b;}
+.scm-review .eyebrow::before {content:"별도 앱";background:#197f92;color:#fff;border-radius:5px;padding:5px 11px;font-size:15px;letter-spacing:0;}
+.scm-review .scm-issues i {background:#197f92;}
+.scm-review .scm-progress {background:#edf6f7;}
+
 </style>
 <style>
 /* ── 2차 리뷰 추가 스타일 ── */
